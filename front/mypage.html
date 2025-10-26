@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>마이페이지</title>
+<link rel="stylesheet" href="./ui.css?v=5">
+<style>
+  .profile{display:flex;align-items:center;gap:12px}
+  .avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#f3f4f6}
+  .name{font-weight:800}
+  .list{padding:12px 0}
+  .row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 0;border-bottom:1px solid var(--line);
+    color:inherit;text-decoration:none;
+  }
+  .row:hover{background:rgba(0,0,0,.015)}
+  .logout{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#f6f7f8}
+</style>
+</head>
+<body class="app-shell">
+  <div class="app-card">
+    <header class="app-header">
+      <div class="profile">
+        <div class="avatar">🙂</div>
+        <div>
+          <!-- 회원가입 시 입력한 이름이 여기 표시됨 -->
+          <div class="name" id="userName">사용자</div>
+          <div id="userId" style="color:#9ca3af;font-size:13px">@user</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-card-body app-scroll">
+      <div class="list">
+        <a class="row" href="empty.html"><span>회원정보 수정</span><span>›</span></a>
+        <a class="row" href="test-boreout1.html"><span>진단테스트 다시하기</span><span>›</span></a>
+        <a class="row" href="empty.html"><span>모든 데이터 저장하기</span><span>›</span></a>
+        <a class="row" href="empty.html"><span>문의하기 / 고객센터</span><span>›</span></a>
+        <a class="row" href="empty.html"><span>개인정보 처리방침</span><span>›</span></a>
+        <a class="row" href="empty.html"><span>버전정보 1.0.18</span><span>›</span></a>
+      </div>
+
+      <button id="logoutBtn" class="logout">로그아웃</button>
+    </main>
+
+    <nav class="tabbar" id="tabbar" hidden>
+      <a href="home.html"><img src="./assets/icons/home.png" alt="홈"></a>
+      <a href="calendar.html"><img src="./assets/icons/calendar.png" alt="달력"></a>
+      <a href="add.html"><img src="./assets/icons/plus.png" alt="추가" class="plus-btn"></a>
+      <a href="mypage.html" class="active"><img src="./assets/icons/user.png" alt="마이페이지"></a>
+    </nav>
+  </div>
+
+  <script>window.REQUIRE_AUTH=true;</script>
+  <script src="./auth.js"></script>
+  <script>
+  (function () {
+    // ===== 쿠키 읽기 (정규식 없이 안전 버전) =====
+    function getCookie(name){
+      if (!document.cookie) return '';
+      const parts = document.cookie.split('; ');
+      for (const part of parts){
+        const eq = part.indexOf('=');
+        if (eq === -1) continue;
+        const key = part.slice(0, eq);
+        const val = part.slice(eq + 1);
+        if (key === name) return decodeURIComponent(val);
+      }
+      return '';
+    }
+    const clean = s => (s || '').replace(/\+/g,' ').trim();
+
+    // 1) localStorage 우선
+    let name  = localStorage.getItem('rp_name');
+    let email = localStorage.getItem('rp_email');
+
+    // 2) 비어 있으면 서버 쿠키로 보완
+    if (!name || name.trim() === '') {
+      const cookieName = clean(getCookie('user_name'));
+      if (cookieName) {
+        name = cookieName;
+        try { localStorage.setItem('rp_name', cookieName); } catch(_) {}
+      }
+    }
+    if (!email || email.trim() === '') {
+      const cookieEmail = clean(getCookie('user_email'));
+      if (cookieEmail) {
+        email = cookieEmail;
+        try { localStorage.setItem('rp_email', cookieEmail); } catch(_) {}
+      }
+    }
+
+    // 3) 화면 표시
+    const localPart = email ? (email.split('@')[0] || 'user') : 'user';
+    const displayName = (name && name.trim() !== '') ? name : localPart;
+    document.getElementById('userName').textContent = displayName;
+    document.getElementById('userId').textContent   = '@' + localPart;
+
+    // 4) 로그아웃 처리 (LS & 쿠키 정리)
+    document.getElementById('logoutBtn')?.addEventListener('click', () => {
+      try {
+        localStorage.removeItem('rp_auth');
+        localStorage.removeItem('rp_name');
+        localStorage.removeItem('rp_email');
+      } catch (_) {}
+      document.cookie = 'user_name=; Max-Age=0; path=/';
+      document.cookie = 'user_email=; Max-Age=0; path=/';
+      location.href='login.html';
+    });
+  })();
+</script>
+
+</body>
+</html>

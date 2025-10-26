@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>보어아웃 테스트 결과</title>
+<style>
+  :root{
+    --bg:#f3f4f6;
+    --card:#ffffff;
+    --accent:#e05555;
+    --button:#d9e9c9;
+    --button-text:#0f172a;
+    --muted:#9aa3ae;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    background:var(--bg);
+    font-family:Inter,system-ui,Apple SD Gothic Neo,Pretendard,Segoe UI,Roboto,sans-serif;
+    color:#1f2937;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;   /* ✅ 세로 중앙 정렬 */
+    overflow:hidden;      /* ✅ 전체 스크롤 방지 */
+  }
+
+  /* ✅ 폰 프레임 */
+  .phone{
+    width:360px;
+    height:620px;
+    background:#fff;
+    border-radius:28px;
+    box-shadow:0 10px 24px rgba(0,0,0,.08);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+
+  /* 상단 타이틀 */
+  .top{
+    padding:38px 18px 12px;
+    text-align:left;
+  }
+  .title{
+    font-weight:900;
+    font-size:20px;
+    margin-bottom:10px;
+  }
+  .rule{
+    height:2px;
+    background:#e9ecef;
+    border-radius:2px;
+    width:100%;
+  }
+
+  /* 내용 */
+  .content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:0 18px;
+  }
+
+  /* 결과 카드 */
+  .result-card{
+    background:var(--card);
+    border:1px solid #eff1f4;
+    border-radius:18px;
+    padding:20px 20px 22px;
+    box-shadow:0 8px 18px rgba(0,0,0,.06);
+    width:100%;
+    max-width:310px;
+    margin:0 auto;
+  }
+
+  .badge{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    justify-content:flex-start;
+    margin-bottom:8px;
+  }
+  .badge .level{
+    color:var(--accent);
+    font-size:22px;
+    font-weight:900;
+  }
+  .badge .stage{
+    color:#6b7280;
+    font-weight:800;
+    font-size:14px;
+  }
+
+  .sub{
+    color:#cf7373;
+    font-weight:800;
+    font-size:12px;
+    text-align:left;
+    margin-bottom:12px;
+    margin-left:2px;
+  }
+
+  .desc{
+    margin:10px 0 0;
+    color:#424b57;
+    font-size:13.5px;
+    line-height:1.6;
+    text-align:center;
+    word-break:keep-all;
+  }
+
+  /* 버튼 */
+  .cta{
+    width:calc(100% - 36px);
+    background:var(--button);
+    color:var(--button-text);
+    border:none;
+    border-radius:18px;
+    padding:16px 14px;
+    font-weight:900;
+    font-size:15px;
+    box-shadow:0 8px 18px rgba(0,0,0,.06);
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+    margin:0 18px 24px;
+  }
+  .cta:active{ transform:scale(.98); }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="top">
+      <div class="title">보어아웃 테스트 결과</div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="content">
+      <div class="result-card">
+        <div class="badge">
+          <div class="level">의미 상실감</div>
+          <div class="stage">단계</div>
+        </div>
+        <p class="sub">-경고 단계-</p>
+        <p class="desc">
+          일이나 관계에서 보람과 흥미를 잃고 있으며,
+          감정적 피로가 쌓여 있습니다. 환경의 변화나
+          자기 돌봄이 적극적으로 필요합니다.<br/><br/>
+          Re:pose와 함께<br/>
+          다시 자신만의 속도를 찾아보아요 !
+        </p>
+      </div>
+    </div>
+
+    <button class="cta" onclick="window.location.href='mypagenew.html'">확인하기</button>
+  </div>
+</body>
+</html>

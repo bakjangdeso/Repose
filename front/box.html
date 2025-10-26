@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>내 마음의 상자 선택</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --text:#0f172a;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%; margin:0;}
+  body{
+    display:flex; align-items:center; justify-content:center;
+    background:#f1f5f9; color:var(--text);
+    font-family:'Pretendard',system-ui,-apple-system,Segoe UI,Roboto,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  }
+
+  /* ===== 중앙 프레임 ===== */
+  .phone{
+    width:360px; height:620px; background:#fff;
+    border-radius:28px; box-shadow:0 18px 40px rgba(0,0,0,.12);
+    display:flex; flex-direction:column;
+    padding:24px 20px 28px;
+  }
+
+  h1{
+    font-size:20px; font-weight:800; margin:6px 6px 26px;
+  }
+
+  /* ===== 상자 격자 ===== */
+  .grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px 26px;
+    justify-items:center; align-items:center;
+    flex-grow:1;
+    margin-top:-20px;
+  }
+
+  /* ===== 상자 ===== */
+  .box{border:0; background:transparent; padding:0; cursor:pointer; outline:none;}
+  .stack{
+    width:110px; height:100px; position:relative;
+    transition:filter .15s ease, transform .08s ease;
+  }
+  .box:active .stack{ transform:translateY(1px); }
+
+  /* 상자 이미지 크기 ↓ */
+  .stack img{
+    width:110px; height:auto; user-select:none; -webkit-user-drag:none; display:block;
+  }
+
+  /* 선택 시 빛 효과 */
+  .box.selected .stack{
+    filter:
+      drop-shadow(0 0 8px rgba(255,240,120,.95))
+      drop-shadow(0 0 20px rgba(255,240,120,.60));
+  }
+
+  /* ===== 버튼 ===== */
+  .footer{ margin-top:auto; }
+  .cta{
+    width:100%; border:none; border-radius:16px; padding:16px 18px;
+    font-size:17px; font-weight:700;
+    background:#e5e7eb; color:#9ca3af;
+    transition:background .15s ease, color .15s ease, transform .04s;
+  }
+  .cta.enabled{ background:#111827; color:#fff; cursor:pointer; }
+  .cta:active{ transform:translateY(1px); }
+</style>
+</head>
+<body>
+  <main class="phone" role="application" aria-label="상자 선택 화면">
+    <h1>내 마음의 상자를 골라주세요.</h1>
+
+    <!-- ===== 상자 영역 ===== -->
+    <section id="boxGrid" class="grid" role="listbox" aria-label="상자 선택">
+      <!-- 모든 상자가 같은 PNG를 사용 -->
+      <button class="box" role="option" aria-selected="false" data-value="box1">
+        <div class="stack"><img src="/assets/box/green.png" alt="상자" /></div>
+      </button>
+      <button class="box" role="option" aria-selected="false" data-value="box2">
+        <div class="stack"><img src="/assets/box/blue.png" alt="상자" /></div>
+      </button>
+      <button class="box" role="option" aria-selected="false" data-value="box3">
+        <div class="stack"><img src="/assets/box/rose.png" alt="상자" /></div>
+      </button>
+      <button class="box" role="option" aria-selected="false" data-value="box4">
+        <div class="stack"><img src="/assets/box/purple.png" alt="상자" /></div>
+      </button>
+      <button class="box" role="option" aria-selected="false" data-value="box5">
+        <div class="stack"><img src="/assets/box/sand.png" alt="상자" /></div>
+      </button>
+      <button class="box" role="option" aria-selected="false" data-value="box6">
+        <div class="stack"><img src="/assets/box/lemon.png" alt="상자" /></div>
+      </button>
+    </section>
+
+    <div class="footer">
+      <button id="submitBtn" class="cta" disabled aria-disabled="true">선택하기</button>
+    </div>
+  </main>
+
+<script>
+  const grid = document.getElementById('boxGrid');
+  const submitBtn = document.getElementById('submitBtn');
+  let selected = null;
+
+  function setEnabled(ok){
+    submitBtn.disabled = !ok;
+    submitBtn.setAttribute('aria-disabled', String(!ok));
+    submitBtn.classList.toggle('enabled', ok);
+  }
+
+  grid.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.box');
+    if(!btn) return;
+
+    // 기존 선택 해제
+    if(selected && selected !== btn){
+      selected.classList.remove('selected');
+      selected.setAttribute('aria-selected','false');
+    }
+
+    // 같은 걸 다시 누르면 해제
+    const isSelected = btn.classList.toggle('selected');
+    btn.setAttribute('aria-selected', String(isSelected));
+    selected = isSelected ? btn : null;
+
+    setEnabled(!!selected);
+  });
+
+  submitBtn.addEventListener('click', ()=>{
+    if(!selected) return;
+    // 선택값 필요시 selected.dataset.value 사용 가능
+    window.location.href = 'homenew.html';
+  });
+
+  // 키보드 접근성
+  grid.querySelectorAll('.box').forEach(b=>{
+    b.setAttribute('tabindex','0');
+    b.addEventListener('keydown', e=>{
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        b.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>회원가입 게이트</title>
+<style>
+  :root{
+    --peach:#fff5eb;   /* 폰 내부 배경 */
+    --title:#2b2f33;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    background:#ffffff; /* 폰 프레임 밖은 흰색 */
+    color:var(--title);
+    font-family:Inter,system-ui,Apple SD Gothic Neo,Segoe UI,Roboto,Pretendard,sans-serif;
+    overflow-x:hidden; touch-action:pan-y;
+
+    /* ✅ 세로 중앙 정렬 */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+  }
+
+  .phone{
+    width:360px; height:640px;
+    background:var(--peach);  /* 폰 내부는 살구색 */
+    border-radius:28px; box-shadow:0 10px 24px rgba(0,0,0,.08);
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+
+  .top{
+    position:relative; background:var(--peach);
+    padding:20px 16px 0; display:flex; flex-direction:column; align-items:center;
+  }
+
+  /* ✅ 벨 아이콘 */
+  .bell{
+    position:absolute; right:18px; top:16px;
+  }
+  .bell img{
+    width:22px; height:22px; object-fit:contain;
+    cursor:pointer; transition:transform .2s ease;
+  }
+  .bell img:hover{ transform:scale(1.15); }
+
+  /* ⬆⬆ 말풍선: 가로 꽉 차게 + 더 굵고 크게 */
+  .bubble{
+    width:calc(100% - 5px);
+    background:#fff; border-radius:16px;
+    padding:14px 0;
+    box-shadow:0 6px 18px rgba(0,0,0,.06);
+    margin-top:40px; text-align:center;
+    font-weight:900; font-size:16.5px; line-height:1.35;
+    color:#2f3a44;
+  }
+  .bubble small{
+    display:block; margin-bottom:6px; color:#6d7680; font-weight:900; font-size:14px;
+  }
+
+  /* 박스 이미지 */
+  .hero{ display:flex; justify-content:center; align-items:center; margin:24px 0 12px; }
+  .hero img{ width:200px; height:auto; user-select:none; }
+
+  /* ⬇⬇ 하얀 박스: 둥글기 더 크게 + 그라데이션 더 강하게 */
+  .challenge{
+    background:linear-gradient(
+      to bottom,
+      #ffffff 0%,
+      #f1f2f4 45%,
+      #e4e7eb 100%
+    );
+    border-top-left-radius:28px;
+    border-top-right-radius:28px;
+    padding:24px 18px 28px;
+    display:flex; flex-direction:column; justify-content:space-between; flex:1;
+    border:none; box-shadow:none;
+  }
+
+  .date{ color:#9aa3ae; font-size:12px; text-align:center; margin-bottom:12px; }
+  .title{
+    font-size:18px; font-weight:900; color:#333; text-align:center;
+    flex-grow:1; display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ✅ 회원가입 / 로그인 버튼 */
+  .cta-wrap{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .cta{
+    width:100%; border:none; border-radius:14px;
+    background:#ffffff; color:#1f2937; font-weight:800; font-size:15px;
+    padding:14px 16px; box-shadow:0 6px 18px rgba(0,0,0,.06);
+    border:1px solid #eceff3; cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .cta:hover{ background:#f9fafb; box-shadow:0 8px 22px rgba(0,0,0,.08); }
+  .cta:active{ transform:scale(.98); }
+</style>
+</head>
+
+<body>
+  <div class="phone">
+    <div class="top">
+      <div class="bell">
+        <img src="/assets/icons/bell.png" alt="알림" onclick="location.href='empty.html'"/>
+      </div>
+
+      <div class="bubble">
+        <big>???</big><br>
+        본인의 펫을 뽑아보세요!!
+      </div>
+
+      <div class="hero">
+        <img src="/assets/box/box.png" alt="미스터리 박스">
+      </div>
+    </div>
+
+    <div class="challenge">
+      <div class="date">2025년 10월 25일 오늘의 챌린지</div>
+      <div class="title">‘회원가입 후 이용해주세요’</div>
+
+      <div class="cta-wrap">
+        <button class="cta" onclick="location.href='signup.html'">회원가입</button>
+        <button class="cta" onclick="location.href='login.html'">로그인</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

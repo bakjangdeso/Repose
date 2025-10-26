@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>로그인</title>
+<style>
+  :root {
+    --card-w: 360px;
+    --card-h: 620px;
+    --radius: 28px;
+    --shadow: 0 12px 28px rgba(0,0,0,.08);
+    --green: #CFE1BF;
+    --green-d: #bcd2a3;
+    --border: #d8dde3;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    background: #f5f6f7;
+    font-family: Pretendard, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+
+  .app-card {
+    width: var(--card-w);
+    height: var(--card-h);
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #eef0f2;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+
+  main.card-body {
+    flex: 1;
+    width: 100%;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+  }
+
+  .logo {
+    font-weight: 900;
+    font-size: 30px;
+    color: #9fbe86;
+    text-align: center;
+    margin: 0 0 26px;
+  }
+
+  form { display: flex; flex-direction: column; gap: 10px; }
+
+  .input {
+    width: 100%;
+    height: 46px;
+    padding: 0 42px 0 14px; /* 오른쪽에 아이콘 공간 확보 */
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    font-size: 15px;
+  }
+  .input::placeholder { color: #9ca3af; }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  /* 눈 아이콘 버튼 */
+  .toggle-pass {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+  }
+  .toggle-pass:hover { opacity: 0.9; }
+  .toggle-pass svg {
+    width: 20px;
+    height: 20px;
+    color: #6b7280;
+  }
+
+  .keep {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+    margin-bottom: 10px;
+  }
+  .keep input[type="checkbox"] {
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    border: 1px solid #cfd5db;
+    border-radius: 4px;
+    background: #fff;
+    position: relative;
+  }
+  .keep input[type="checkbox"]:checked {
+    background: #cfe1bf;
+    border-color: #a7c88f;
+  }
+  .keep input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0px;
+    width: 6px;
+    height: 11px;
+    border: 2px solid #557a4f;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+  }
+
+  .btn {
+    height: 48px;
+    border-radius: 14px;
+    border: 1px solid var(--green-d);
+    background: var(--green);
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .btn:active { transform: translateY(1px); }
+
+  .links {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0 16px;
+  }
+  .links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .links a:hover { text-decoration: underline; }
+  .sep { margin: 0 8px; color: #c3c7ce; }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #9ca3af;
+    font-size: 12px;
+    margin: 8px 0 8px;
+  }
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #d6d9dd;
+  }
+
+  .sns {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 4px;
+  }
+  .sns img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    padding: 5px;
+  }
+</style>
+</head>
+<body>
+  <div class="app-card">
+    <main class="card-body">
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+        <div class="logo">Re:pose</div>
+
+        <form id="loginForm">
+          <input id="emailInput" class="input" type="email" placeholder="이메일 주소 또는 아이디" required>
+
+          <div class="input-wrap">
+            <input id="pw" class="input" type="password" placeholder="비밀번호" required>
+            <button class="toggle-pass" type="button" id="togglePass" aria-label="비밀번호 표시">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M2.25 12s3.5-6 9.75-6 9.75 6 9.75 6-3.5 6-9.75 6-9.75-6-9.75-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <label class="keep"><input type="checkbox"> 로그인 상태 유지</label>
+          <button class="btn" type="submit">로그인하기</button>
+        </form>
+
+        <p class="links">
+          <a href="#">아이디찾기</a><span class="sep">|</span>
+          <a href="#">비밀번호 찾기</a><span class="sep">|</span>
+          <a href="signup.html">회원가입</a>
+        </p>
+
+        <div class="divider">SNS 계정으로 로그인하기</div>
+
+        <div class="sns">
+          <img src="./assets/sns/kakao.png" alt="kakao">
+          <img src="./assets/sns/google.png" alt="google">
+          <img src="./assets/sns/naver.png" alt="naver">
+          <img src="./assets/sns/apple.png" alt="apple">
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // 비밀번호 보기/숨김 토글
+    const pw = document.getElementById("pw");
+    const toggleBtn = document.getElementById("togglePass");
+    let show = false;
+    toggleBtn.addEventListener("click", () => {
+      show = !show;
+      pw.type = show ? "text" : "password";
+      toggleBtn.setAttribute("aria-label", show ? "비밀번호 숨기기" : "비밀번호 표시");
+    });
+
+    // 로그인 처리
+    document.getElementById('loginForm')?.addEventListener('submit', e=>{
+      e.preventDefault();
+      const email = document.getElementById('emailInput')?.value?.trim() || '';
+      if (email) localStorage.setItem('rp_email', email);
+      if (!localStorage.getItem('rp_name')) {
+        const localPart = email.split('@')[0] || '사용자';
+        localStorage.setItem('rp_name', localPart);
+      }
+      localStorage.setItem('rp_auth','true');
+      location.href = 'home.html';
+    });
+  </script>
+</body>
+</html>

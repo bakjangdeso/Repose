@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>오늘의 챌린지</title>
+<style>
+  :root{
+    --bg:#f3f4f6; --card:#ffffff; --line:#e5e7eb; --muted:#9aa3ae; --title:#111827;
+    --olive:#5f6f50; --olive-20:#ecf3e8; --olive-light:#b5c1a8;
+    --peach1:#fff5eb; --peach2:#fff5eb;
+
+    --pig-size:170px; --bubble-font:14px;
+    --level-pad-y:7px; --level-pad-x:14px; --level-min-h:40px;
+    --upload-min-h:160px;
+  }
+  .compact{
+    --pig-size:90px; --bubble-font:12px;
+    --level-pad-y:9px; --level-min-h:55px;
+    --upload-min-h:320px;
+  }
+
+  html,body{
+    margin:0; background:var(--bg); color:var(--title);
+    font-family:Inter,system-ui,Segoe UI,Apple SD Gothic Neo,apple-system,BlinkMacSystemFont,Roboto,Pretendard,sans-serif;
+    height:100%;
+    overflow-x:hidden;
+    touch-action: pan-y;
+
+    /* ✅ 세로 중앙 정렬 */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+
+  /* ✅ 360 × 620 고정 프레임 */
+  .phone{
+    width:360px; height:620px;
+    background:var(--card); border-radius:28px; box-shadow:0 10px 24px rgba(0,0,0,.08);
+    overflow:hidden; display:flex; flex-direction:column; position:relative;
+  }
+
+  .scroll{
+    flex:1 1 auto;
+    overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
+    background:var(--peach1);
+    padding-bottom:88px; /* 탭바 공간 확보 */
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  .scroll::-webkit-scrollbar{ display:none; }
+
+  .top{
+    position:relative; padding:12px 12px 0;
+    background:linear-gradient(180deg,var(--peach1),var(--peach2));
+    display:flex; flex-direction:column; align-items:center;
+  }
+
+  .bell{ position:absolute; right:12px; top:10px; }
+  .bell img{
+    width:20px; height:20px; object-fit:contain; cursor:pointer; transition:transform .2s ease;
+  }
+  .bell img:hover{ transform:scale(1.1); }
+
+  /* ✅ 레벨 카드 중앙 정렬 & 폭 축소(오른쪽 이미지 느낌) */
+  .level-card{
+    width:88%; margin:20px auto 0;
+    background:#fff; border-radius:16px;
+    padding:var(--level-pad-y) var(--level-pad-x);
+    box-shadow:0 6px 16px rgba(0,0,0,.08);
+    min-height:var(--level-min-h);
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .level-title{ font-size:13px; font-weight:800; }
+  .bar{ width:100%; height:12px; border-radius:10px; background:#eef1f4; position:relative; overflow:hidden; }
+  .bar > span{ position:absolute; inset:0; width:0%; background:#aeb8a1; border-radius:10px; transition:width .4s ease; }
+  .percent{ position:absolute; right:8px; top:0; bottom:0; display:flex; align-items:center; font-size:11.5px; color:#6b7280; }
+
+  /* ✅ 말풍선 가운데 정렬 */
+  .bubble{
+    margin:12px auto 6px;
+    background:#fff; border-radius:12px; padding:10px 12px;
+    font-weight:700; color:#51606c; box-shadow:0 6px 16px rgba(0,0,0,.08);
+    font-size:var(--bubble-font); position:relative; display:inline-block;
+    max-width:90%; text-align:center;
+  }
+  .bubble:after{
+    content:""; position:absolute; bottom:-10px; left:calc(50% - 10px);
+    border-left:10px solid transparent; border-right:10px solid transparent; border-top:10px solid #fff;
+  }
+
+  .pig-wrap{ display:flex; justify-content:center; align-items:center; padding:10px 0 16px; }
+  .pig-img{ width:var(--pig-size); height:auto; border:none; transition:width .25s ease; max-width:100%; }
+
+  /* ✅ 오늘의 챌린지 카드 여백 조정 */
+  .challenge{
+    background:#fff;
+    border:1px solid #f0f2f5;
+    border-radius:20px;
+    width:calc(100% - 56px);
+    margin:0 auto 24px;
+    padding:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.06);
+  }
+  .date{ color:var(--muted); font-size:12px; margin-bottom:6px; text-align:center; }
+  .title{ font-size:18px; font-weight:800; color:#39424c; line-height:1.45; text-align:center; margin:0 8px 14px; }
+
+  .upload{
+    background:#f7f8fa;
+    border:1px solid #edf0f3;
+    border-radius:16px;
+    min-height:var(--upload-min-h);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+  .upload:hover{ background:#f1f3f5; }
+  .upload .camera{
+    width:44px; height:44px; border-radius:50%;
+    display:grid; place-items:center; background:#fff; border:1px solid #e7ebee;
+    color:#80909c; font-size:22px;
+  }
+  .upload img.preview{ width:100%; height:auto; display:block; border-radius:16px; }
+
+  .confirm-wrap{ margin-top:12px; display:none; }
+  .confirm-btn{
+    width:100%; background:var(--olive); color:#fff; border:none; border-radius:16px;
+    padding:12px 14px; font-weight:800; font-size:15px;
+    box-shadow:0 6px 16px rgba(95,111,80,.22); cursor:pointer;
+  }
+
+  /* ✅ 하단 탭바 */
+  .tabbar{
+    position:absolute; left:12px; right:12px; bottom:12px;
+    height:54px; border-radius:16px; background:#fff; border:1px solid #eef0f2;
+    box-shadow:0 8px 18px rgba(0,0,0,.06);
+    display:flex; align-items:center; justify-content:space-around;
+  }
+  .tabbar img{ width:18px; height:18px; opacity:.7; transition:.2s ease; }
+  .tabbar a.active img{ opacity:1; filter:brightness(.85) sepia(1) hue-rotate(40deg) saturate(1.3); }
+  .tabbar img:hover{ transform:scale(1.1); opacity:1; }
+  .plus-btn{ width:22px !important; height:22px !important; }
+
+  /* 팝업 공통 */
+  .popup{ position:fixed; inset:0; background:rgba(0,0,0,0.35);
+    display:none; justify-content:center; align-items:center; z-index:1000;}
+  .popup-content{ background:#fff; border-radius:18px; padding:28px 20px 20px;
+    width:260px; text-align:center; box-shadow:0 6px 18px rgba(0,0,0,0.1);
+    animation:popIn .25s ease;}
+  @keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+  .popup-content h3{ font-size:16px; font-weight:800; color:#333; margin:0 0 16px; }
+  .popup-pig{ width:120px; margin-bottom:18px; user-select:none; }
+  .popup-btn{ background:#dfead3; border:none; border-radius:8px; padding:10px 0;
+    width:100%; font-weight:700; color:#333; cursor:pointer; transition:background .15s ease;}
+  .popup-btn:hover{ background:#c9dabd; }
+
+  .emojis{ display:flex; justify-content:center; gap:14px; margin:16px 0 10px; }
+  .emoji-img{ width:64px; height:64px; border-radius:50%; cursor:pointer; transition:transform .15s ease; }
+  .emoji-img:hover{ transform:scale(1.1); }
+  .note{ font-size:12px; color:#9a9a9a; margin-top:6px; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="scroll">
+      <div class="top">
+        <div class="bell">
+          <img src="/assets/icons/bell.png" alt="알림" onclick="location.href='empty.html'">
+        </div>
+
+        <div class="level-card">
+          <div class="level-title">레벨 1 비밀상자</div>
+          <div class="bar" id="progressBar">
+            <span id="progressFill" style="width:0%"></span>
+            <div class="percent" id="percentText">0%</div>
+          </div>
+        </div>
+
+        <div class="bubble">절 빨리 꺼내주세요!!</div>
+
+        <div class="pig-wrap">
+          <img src="/assets/box/box1.png" alt="비밀상자" class="pig-img" id="mainImage"/>
+        </div>
+      </div>
+
+      <div class="challenge">
+        <div class="date">2025년 10월 26일 오늘의 챌린지</div>
+        <p class="title">“좋아하는 사진 찍고<br>인증샷 올리기”</p>
+
+        <div class="upload" id="uploadBox">
+          <input id="fileInput" type="file" accept="image/*" hidden>
+          <div class="camera">📷</div>
+        </div>
+
+        <div class="confirm-wrap" id="confirmWrap">
+          <button class="confirm-btn" id="confirmBtn">인증하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 탭바 -->
+    <nav class="tabbar" id="tabbar">
+      <a href="homenew.html" class="active"><img src="./assets/icons/home.png" alt="홈"></a>
+      <a href="calendarnew.html"><img src="./assets/icons/calendar.png" alt="달력"></a>
+      <a href="addnew.html"><img src="./assets/icons/plus.png" alt="추가" class="plus-btn"></a>
+      <a href="mypagenew.html"><img src="./assets/icons/user.png" alt="마이페이지"></a>
+    </nav>
+  </div>
+
+  <!-- 첫 번째 팝업 -->
+  <div class="popup" id="successPopup">
+    <div class="popup-content">
+      <h3>오늘도 해내셨네요!</h3>
+      <img src="/assets/box/box2.png" alt="축하박스" class="popup-pig">
+      <button class="popup-btn" id="popupConfirm">확인</button>
+    </div>
+  </div>
+
+  <!-- 두 번째 팝업 -->
+  <div class="popup" id="feedbackPopup">
+    <div class="popup-content">
+      <h3>오늘의 챌린지는 어떠셨나요?</h3>
+      <div class="emojis">
+        <img src="/assets/face/emg1.png" alt="좋아요" class="emoji-img">
+        <img src="/assets/face/emg2.png" alt="보통이에요" class="emoji-img">
+        <img src="/assets/face/emg3.png" alt="별로예요" class="emoji-img">
+      </div>
+      <p class="note">*이후 오늘의 챌린지에 반영됩니다</p>
+    </div>
+  </div>
+
+<script>
+  const phone = document.querySelector('.phone');
+  const box = document.getElementById('uploadBox');
+  const input = document.getElementById('fileInput');
+  const confirmWrap = document.getElementById('confirmWrap');
+  const confirmBtn = document.getElementById('confirmBtn');
+  const popup = document.getElementById('successPopup');
+  const popupConfirm = document.getElementById('popupConfirm');
+  const feedbackPopup = document.getElementById('feedbackPopup');
+  const mainImage = document.getElementById('mainImage');
+  const progressFill = document.getElementById('progressFill');
+  const percentText = document.getElementById('percentText');
+
+  box.addEventListener('click', () => input.click());
+
+  input.addEventListener('change', () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      box.innerHTML = '';
+      const img = document.createElement('img');
+      img.className = 'preview';
+      img.src = e.target.result;
+      box.appendChild(img);
+      phone.classList.add('compact');
+      confirmWrap.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  confirmBtn.addEventListener('click', () => {
+    confirmBtn.classList.add('loading');
+    confirmBtn.textContent = '인증 중...';
+    confirmBtn.disabled = true;
+    setTimeout(() => {
+      confirmBtn.classList.remove('loading');
+      confirmBtn.textContent = '인증 완료 🎉';
+      confirmBtn.disabled = false;
+      popup.style.display = 'flex';
+    }, 1200);
+  });
+
+  popupConfirm.addEventListener('click', () => {
+    popup.style.display = 'none';
+    feedbackPopup.style.display = 'flex';
+  });
+
+  document.querySelectorAll('.emoji-img').forEach(img => {
+    img.addEventListener('click', () => {
+      alert(`피드백 감사합니다! (${img.alt})`);
+      feedbackPopup.style.display = 'none';
+      mainImage.src = "/assets/box/box3.png";
+      progressFill.style.width = "30%";
+      percentText.textContent = "30%";
+    });
+  });
+</script>
+</body>
+</html>

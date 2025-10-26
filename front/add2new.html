@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>추가 챌린지</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./ui.css?v=4">
+<style>
+  .topbar{padding:0 2px 18px;text-align:center;font-weight:800;border-bottom:1px solid #e5e7eb;}
+  .tabs{display:flex;gap:8px;padding:10px 0;border-bottom:1px solid #e5e7eb;position:sticky;top:0;background:#fff;z-index:2}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#f8fafc;font-size:13px;color:#475569;font-weight:600}
+  .pill.active{background:#e8efe7;color:#3f6b44}
+  .pill .dot{width:10px;height:10px;border-radius:50%;background:#f2bf3b}
+  .pill .fire{font-size:14px;line-height:1}
+  .pill:hover { cursor: default; }
+  .list{padding:2px 0 8px}
+  .item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e5e7eb}
+  .icon-wrap{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#394e3a;background:linear-gradient(180deg,#fbfbfb 0%, #f0f4f1 100%);border:1px solid #eef2f7;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .icon-wrap.purple{color:#553c7b;background:linear-gradient(180deg,#fbfbff 0%,#f1eff9 100%)}
+  .icon-wrap.brown{color:#6b4b2f;background:linear-gradient(180deg,#fdf8f3 0%,#f3ede7 100%)}
+  .icon-wrap.pink{color:#7a3b59;background:linear-gradient(180deg,#fff6fb 0%,#f9eaf3 100%)}
+  .icon-wrap.green{color:#3f6b44;background:linear-gradient(180deg,#f5fbf5 0%,#eaf4ea 100%)}
+  .icon-wrap.navy{color:#2e3c6b;background:linear-gradient(180deg,#f3f6ff 0%,#e9eefb 100%)}
+  .icon-wrap.beige{color:#745d3b;background:linear-gradient(180deg,#fff8ee 0%,#f3eadb 100%)}
+  .icon-wrap.blue{color:#2a6c86;background:linear-gradient(180deg,#f0f9ff 0%,#e3f2fa 100%)}
+  .content{flex:1 1 auto;min-width:0}
+  .title{font-size:14px;font-weight:700;color:#374151;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta{font-size:12px;color:#9ca3af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .star{color:#f2bf3b;font-size:12px;letter-spacing:1px;margin-left:4px}
+  .add{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#475569;background:#f5f5f5;border:1px solid #ecf0f3;font-size:18px}
+</style>
+</head>
+<body class="app-shell">
+  <div class="app-card">
+    <main class="app-card-body app-scroll">
+      <div class="topbar">추가 챌린지</div>
+
+      <div class="tabs">
+        <span class="pill clickable" onclick="location.href='addnew.html'"><span class="dot"></span>추천 목표</span>
+        <span class="pill clickable"><span class="fire">🔥</span>인기 목표</span>
+      </div>
+
+      <div class="list">
+        <!-- 물 200ML 마시기 -->
+        <div class="item">
+          <div class="icon-wrap blue">💧</div>
+          <div class="content">
+            <p class="title">물 200ML 마시기</p>
+            <div class="meta">건강 <span class="star">★</span></div>
+          </div>
+          <div class="add">＋</div>
+        </div>
+
+        <!-- 영어 단어 3개 외우기 -->
+        <div class="item">
+          <div class="icon-wrap green">🅰️</div>
+          <div class="content">
+            <p class="title">영어 단어 3개 외우기</p>
+            <div class="meta">영어 <span class="star">★</span></div>
+          </div>
+          <div class="add">＋</div>
+        </div>
+
+        <!-- 거울 보며 ‘괜찮아, 잘하고 있어’ 말하기 -->
+        <div class="item">
+          <div class="icon-wrap blue">🪞</div>
+          <div class="content">
+            <p class="title">거울 보며 ‘괜찮아, 잘하고 있어’ 말하기</p>
+            <div class="meta">자기격려 <span class="star">★ ★</span></div>
+          </div>
+          <div class="add">＋</div>
+        </div>
+
+        <!-- 안부 메시지 1개 보내기 -->
+        <div class="item">
+          <div class="icon-wrap pink">💌</div>
+          <div class="content">
+            <p class="title">안부 메시지 1개 보내기</p>
+            <div class="meta">사회관계 <span class="star">★ ★</span></div>
+          </div>
+          <div class="add">＋</div>
+        </div>
+
+        <!-- 오늘의 한 줄 일기 -->
+        <div class="item">
+          <div class="icon-wrap beige">🗒️</div>
+          <div class="content">
+            <p class="title">오늘의 한 줄 일기</p>
+            <div class="meta">감정일기 <span class="star">★</span></div>
+          </div>
+          <div class="add">＋</div>
+        </div>
+
+        <!-- 스마트폰 없이 5분 보내기 -->
+        <div class="item">
+          <div class="icon-wrap pink">❌</div>
+          <div class="content">
+            <p class="title">스마트폰 없이 5분 보내기</p>
+            <div class="meta">평온 <span class="star">★ ★</span></div>
+          </div>
+          <div class="add">＋</div>
+        </div>
+
+        <!-- 감사한 일 3가지 적기 -->
+        <div class="item">
+          <div class="icon-wrap green">💚</div>
+          <div class="content">
+            <p class="title">감사한 일 3가지 적기</p>
+            <div class="meta">감사일기/긍정 <span class="star">★</span></div>
+          </div>
+          <div class="add">＋</div>
+        </div>
+
+        <!-- 10분 산책하기 -->
+        <div class="item">
+          <div class="icon-wrap green">🌳</div>
+          <div class="content">
+            <p class="title">10분 산책하기</p>
+            <div class="meta">건강 <span class="star">★ ★</span></div>
+          </div>
+          <div class="add">＋</div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="tabbar">
+      <a href="homenew.html"><img src="./assets/icons/home.png" alt="홈"></a>
+      <a href="calendarnew.html"><img src="./assets/icons/calendar.png" alt="달력"></a>
+      <a href="addnew.html" class="active"><img src="./assets/icons/plus.png" alt="추가" class="plus-btn"></a>
+      <a href="mypagenew.html"><img src="./assets/icons/user.png" alt="마이페이지"></a>
+    </nav>
+  </div>
+</body>
+</html>

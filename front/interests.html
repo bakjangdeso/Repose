@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>관심사 선택</title>
+
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --line:#e5e7eb;
+    --muted:#b5bcc4;
+    --pill:#f1f3f5;
+    --pill-border:#e6e9ee;
+    --brand:#cfe4b9;
+    --brand-deep:#b8d7a1;
+    --brand-line:#cfe4b9;
+    --text:#111827;
+  }
+
+  /* 바깥(데스크톱 미预뷰용) */
+  html,body{
+    height:100%;
+    margin:0;
+    background:var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* 고정 모바일 프레임 360x620 */
+  .phone{
+    width:360px;
+    height:620px;
+    background:var(--card);
+    border-radius:24px;
+    box-shadow:0 10px 28px rgba(0,0,0,.08);
+    border:1px solid var(--line);
+    overflow:hidden; /* 스크롤 금지 */
+    display:flex;
+    flex-direction:column;
+  }
+
+  .inner{
+    /* 내부 레이아웃도 스크롤 없이 딱 맞게 */
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    padding:18px 16px 18px;
+    box-sizing:border-box;
+    gap:10px;
+  }
+
+  .title{font-weight:800;color:var(--text);font-size:20px;margin:0;}
+  .subtitle{margin:0;color:var(--muted);font-size:12px;line-height:1.45;}
+  .underline{height:3px;background:var(--brand-line);border-radius:2px;width:92%;margin-top:8px;}
+
+  /* 칩 그리드: 4행(3칩×3줄) + 1행(3칩) + wide 1행 = 총 6행 */
+  .chips-wrap{
+    flex:1;                     /* 버튼 제외 나머지 공간 사용 */
+    display:grid;
+    grid-template-rows: repeat(5, 56px) 48px; /* 칩 높이 고정 */
+    row-gap:10px;
+    margin-top:2px;
+  }
+  .chips{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    column-gap:12px;
+  }
+
+  .chip{
+    display:flex;align-items:center;justify-content:center;
+    height:100%;border-radius:16px;user-select:none;cursor:pointer;
+    background:var(--pill);border:1px solid var(--pill-border);
+    font-weight:700;color:#111827;transition:.15s ease;font-size:15px;
+  }
+  .chip:hover{filter:brightness(0.98);}
+  .chip.active{background:var(--brand);border-color:#d1e4c2;color:#16321d;}
+  .chip.active:hover{background:var(--brand-deep);}
+  .chip.wide{grid-column:1 / -1;}
+
+  .footer{
+    margin-top:6px;
+  }
+  .btn{
+    width:100%;height:56px;border:none;border-radius:16px;
+    background:var(--brand);color:#0f2415;font-weight:800;font-size:16px;
+    border:1px solid #d1e4c2;cursor:pointer;transition:.15s ease;
+  }
+  .btn:hover{background:var(--brand-deep);}
+  .btn:disabled{
+    background:#e3e3e3;color:#a0a0a0;border-color:#ddd;cursor:not-allowed;
+  }
+</style>
+</head>
+
+<body>
+  <section class="phone">
+    <div class="inner">
+      <header>
+        <h1 class="title">관심사 선택</h1>
+        <div class="chips">
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+        </div>
+        <div class="chips">
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+        </div>
+        <div class="chips">
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+        </div>
+        <div class="chips">
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+        </div>
+        <p class="subtitle">평소에 관심 있었거나<br>해보고 싶었던 항목들을 선택해주세요.</p>
+        <div class="underline"></div>
+      </header>
+
+      <div class="chips">
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+        </div>
+        <div class="chips">
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+        </div>
+
+      <div class="chips-wrap" id="chipsWrap">
+        <div class="chips">
+          <div class="chip" data-value="드로잉">드로잉</div>
+          <div class="chip" data-value="사진 촬영">사진 촬영</div>
+          <div class="chip" data-value="글쓰기">글쓰기</div>
+        </div>
+        <div class="chips">
+          <div class="chip" data-value="음악감상">음악감상</div>
+          <div class="chip" data-value="악기연주">악기연주</div>
+          <div class="chip" data-value="독서">독서</div>
+        </div>
+        <div class="chips">
+          <div class="chip" data-value="퀴즈">퀴즈</div>
+          <div class="chip" data-value="요가">요가</div>
+          <div class="chip" data-value="산책">산책</div>
+        </div>
+        <div class="chips">
+          <div class="chip" data-value="명상">명상</div>
+          <div class="chip" data-value="운동">운동</div>
+          <div class="chip" data-value="봉사">봉사</div>
+        </div>
+        <!-- 빈 한 줄 (시각적 여백이 필요하면 남기고, 필요 없으면 제거 가능)
+        <div class="chips">
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+          <div class="chip" style="visibility:hidden"></div>
+        </div>
+        -->
+        <div class="chip wide" data-value="모르겠음">잘 모르겠어요</div>
+      </div>
+
+      <div class="footer">
+        <button id="finishBtn" class="btn" disabled>끝내기</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      const wrap = document.getElementById('chipsWrap');
+      const finishBtn = document.getElementById('finishBtn');
+
+      function selectedValues(){
+        return [...wrap.querySelectorAll('.chip.active')].map(c=>c.dataset.value);
+      }
+      function saveAndToggle(){
+        const selected = selectedValues();
+        try { localStorage.setItem('rp_interests', JSON.stringify(selected)); } catch(e){}
+        finishBtn.disabled = selected.length === 0;
+      }
+
+      wrap.addEventListener('click', (e)=>{
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+
+        const isUnknown = chip.dataset.value === '모르겠음';
+        if (isUnknown){
+          wrap.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+          chip.classList.add('active');
+        } else {
+          chip.classList.toggle('active');
+          const unknown = wrap.querySelector('.chip.wide[data-value="모르겠음"]');
+          unknown && unknown.classList.remove('active');
+        }
+        saveAndToggle();
+      });
+
+      wrap.addEventListener('keydown', (e)=>{
+        if (e.key !== ' ' && e.key !== 'Enter') return;
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        e.preventDefault();
+        chip.click();
+      });
+
+      finishBtn.addEventListener('click', ()=>{
+        if (finishBtn.disabled) return;
+        location.href = 'box.html';
+      });
+    })();
+  </script>
+</body>
+</html>
