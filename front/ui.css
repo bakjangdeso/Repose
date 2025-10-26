@@ -1,18 +1,13 @@
 :root{
-  /* 레이아웃 */
-  --card-w:360px;                /* 기준 폭 */
-  --card-h:620px;                /* 기준 높이 */
+  --card-w:360px;
+  --card-h:620px;
   --radius:28px;
   --shadow:0 12px 28px rgba(0,0,0,.08);
-
-  /* 컬러(디자인 이미지 톤) */
-  --bg:#f5f6f7;                  /* 화면 배경 */
-  --card:#ffffff;                /* 카드 배경 */
-  --line:#e5e7eb;                /* 섹션 구분선 */
-  --text:#111827;                /* 본문 텍스트 */
+  --bg:#f5f6f7;
+  --card:#ffffff;
+  --line:#e5e7eb;
+  --text:#111827;
   --muted:#6b7280;
-
-  /* 브랜드/악센트 */
   --olive:#5f6f50;
   --green:#BFD8A5;
 }
@@ -24,34 +19,18 @@ body{
   background:var(--bg);
   color:var(--text);
   font-family:Pretendard,Inter,system-ui,Segoe UI,Apple SD Gothic Neo,apple-system,BlinkMacSystemFont,Roboto,sans-serif;
-
-  /* 최신 모바일 주소창 대응 */
   min-height:100svh;
   min-height:100dvh;
-
-  /* 가로·세로 중앙정렬 */
   display:grid;
   place-items:center;
-
-  /* 페이지 가장자리 여백(기존 16px 유지) */
   padding:16px;
   box-sizing:border-box;
 }
 
-/* app-shell 페이지도 강제 중앙 (호환) */
-body.app-shell{
-  display:grid;
-  place-items:center;
-  min-height:100svh;
-  min-height:100dvh;
-}
-
 /* ===== 카드 레이아웃 ===== */
-
-/* 카드: 화면이 크면 360×620 유지, 작으면 화면에 맞춰 축소 */
 .app-card{
   width:min(var(--card-w), 92vw);
-  height:min(var(--card-h), calc(100dvh - 48px));  /* 상하 여백 고려 */
+  height:min(var(--card-h), calc(100dvh - 48px));
   background:var(--card);
   border:1px solid var(--line);
   border-radius:var(--radius);
@@ -60,128 +39,100 @@ body.app-shell{
   display:flex;
   flex-direction:column;
   overflow:hidden;
-  /* body가 중앙정렬하므로 별도 중앙정렬 불필요 */
 }
 
-/* 상단 헤더(얇은 회색 구분선 느낌) */
 .app-header{
   flex:0 0 auto;
   padding:14px 18px;
-  font-weight:800; text-align:center;
+  font-weight:800;
+  text-align:center;
   border-bottom:1px solid var(--line);
 }
 
-/* 카드 본문: 세로 플렉스 + 내부 스크롤/패딩 */
 .app-card-body{
   display:flex;
   flex-direction:column;
   min-height:100%;
-
   flex:1 1 auto;
-  padding:16px 18px 96px;  /* 하단 탭바 공간 포함 */
+  padding:16px 18px 96px;
   box-sizing:border-box;
 }
 
-/* #app, #app2는 위쪽(기본 순서 0) */
-.app-card-body > #app,
-.app-card-body > #app2 { order:0; }
-
-/* 가짜 spacer가 남는 공간을 먹고 */
-.app-card-body::after{
-  content:"";
-  order:1;
-  flex:1 1 auto;
-}
-
-/* 나머지 모든 형제들은 spacer 뒤(=하단)로 */
-.app-card-body > *:not(#app):not(#app2){ order:2; }
-
-/* 콘텐츠: 카드 내부 스크롤 유틸 */
-.app-scroll{ overflow:auto; -webkit-overflow-scrolling:touch; }
-
-/* 얇은 섹션 디바이더 */
 .section-divider{
-  height:10px; background:#f5f6f7;
+  height:10px;
+  background:#f5f6f7;
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
   margin:12px -18px;
 }
 
-/* 하단 탭바 */
 .tabbar{
-  position:absolute; left:12px; right:12px; bottom:12px;
-  height:54px; border-radius:16px; background:#fff; border:1px solid #eef0f2;
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  height:54px;
+  border-radius:16px;
+  background:#fff;
+  border:1px solid #eef0f2;
   box-shadow:0 8px 18px rgba(0,0,0,.06);
-  display:flex; align-items:center; justify-content:space-around;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
 }
 .tabbar img{ width:18px; height:18px; opacity:.7; transition:.2s; }
 .tabbar a.active img{ opacity:1; filter:brightness(.85) sepia(1) hue-rotate(40deg) saturate(1.3); }
 .tabbar img:hover{ transform:scale(1.1); opacity:1; }
 .plus-btn{ width:22px !important; height:22px !important; }
 
-/* 스크롤 가능 + 스크롤바 숨김(모든 브라우저) */
 .app-scroll,
 .content-scroll {
   overflow: auto;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;        /* Firefox */
-  -ms-overflow-style: none;     /* IE/Old Edge */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 .app-scroll::-webkit-scrollbar,
 .content-scroll::-webkit-scrollbar {
   width: 0;
   height: 0;
-  display: none;                 /* Chrome/Safari */
+  display: none;
 }
 
-/* 혹시 가로 스크롤이 생길 때 방지 */
 html, body { overflow-x: hidden; }
 
-/* =========================
-   🔧 프레임 되돌림 패치 (CSS-only)
-   - 과거에 background/::before/::after/IMG로 올린 프레임을 전부 무력화
-   - 일부 페이지가 별도 CSS를 불러도 우선 적용되도록 !important 사용
-   ========================= */
+/* =========================================
+   🔧 app-card ::before 제거 (CSS만)
+   ========================================= */
 
-/* 배경으로 덮어쓴 경우 제거 */
-.app-card,
-.phone,
-.device,
-.frame,
-.screen {
-  background-image: none !important;
-}
-
-/* ::before / ::after 로 덮어쓴 프레임 제거 */
+/* 모든 .app-card::before 완전 제거 */
 .app-card::before,
-.app-card::after,
-.phone::before,
-.phone::after,
-.device::before,
-.device::after,
-.frame::before,
-.frame::after,
-.screen::before,
-.screen::after {
+.app-card:before {
   content: none !important;
-  background: none !important;
-  box-shadow: none !important;
-  pointer-events: none !important;
-  z-index: auto !important;
-}
-
-/* 이미지 태그로 삽입된 프레임도 차단 (공백/인코딩 모두 커버) */
-img[src*="Group%20202.png"],
-img[src*="Group 202.png"] {
   display: none !important;
+  background: none !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  position: static !important;
 }
 
-/* 프레임이 z-index로 덮고 있었다면, 실제 콘텐츠가 위로 오도록 */
-.app-card > *,
-.phone > *,
-.device > *,
-.frame > *,
-.screen > * {
-  position: relative;
-  z-index: 1;
+/* 혹시 background 변수 재정의 */
+.app-card {
+  --frame-img: none !important;
+  background-image: none !important;
+  background: var(--card) !important;
+}
+
+/* 프레임 이미지 형태 삽입도 차단 */
+img[src*="Group%20202.png"],
+img[src*="Group%20200.png"],
+img[src*="Group 202.png"],
+img[src*="Group 200.png"] {
+  display:none !important;
 }
