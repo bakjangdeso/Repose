@@ -44,7 +44,7 @@
     flex:1 1 auto;
     overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
     background:var(--peach1);
-    padding-bottom:88px; /* 탭바 공간 확보 */
+    padding-bottom:150px; /* ⬅️ 배너+탭바 공간 확보 (기존 88px → 150px) */
     scrollbar-width:none; -ms-overflow-style:none;
   }
   .scroll::-webkit-scrollbar{ display:none; }
@@ -61,7 +61,6 @@
   }
   .bell img:hover{ transform:scale(1.1); }
 
-  /* ✅ 레벨 카드 중앙 정렬 & 폭 축소(오른쪽 이미지 느낌) */
   .level-card{
     width:88%; margin:20px auto 0;
     background:#fff; border-radius:16px;
@@ -75,7 +74,6 @@
   .bar > span{ position:absolute; inset:0; width:0%; background:#aeb8a1; border-radius:10px; transition:width .4s ease; }
   .percent{ position:absolute; right:8px; top:0; bottom:0; display:flex; align-items:center; font-size:11.5px; color:#6b7280; }
 
-  /* ✅ 말풍선 가운데 정렬 */
   .bubble{
     margin:12px auto 6px;
     background:#fff; border-radius:12px; padding:10px 12px;
@@ -91,7 +89,6 @@
   .pig-wrap{ display:flex; justify-content:center; align-items:center; padding:10px 0 16px; }
   .pig-img{ width:var(--pig-size); height:auto; border:none; transition:width .25s ease; max-width:100%; }
 
-  /* ✅ 오늘의 챌린지 카드 여백 조정 */
   .challenge{
     background:#fff;
     border:1px solid #f0f2f5;
@@ -127,6 +124,21 @@
     box-shadow:0 6px 16px rgba(95,111,80,.22); cursor:pointer;
   }
 
+  /* ✅ 하단 배너 */
+  .bottom-banner{
+    position:absolute;
+    left:12px;          /* 좌 여백 */
+    right:12px;         /* 우 여백 */
+    bottom:70px;        /* 아래 여백(탭바 위 간격) */
+    z-index:10;
+  }
+  .bottom-banner img{
+    width:100%;
+    display:block;
+    border-radius:10px;          /* 선택: 둥근 모서리 */
+    box-shadow:0 4px 10px rgba(0,0,0,.05); /* 선택: 은은한 그림자 */
+  }
+
   /* ✅ 하단 탭바 */
   .tabbar{
     position:absolute; left:12px; right:12px; bottom:12px;
@@ -139,7 +151,6 @@
   .tabbar img:hover{ transform:scale(1.1); opacity:1; }
   .plus-btn{ width:22px !important; height:22px !important; }
 
-  /* 팝업 공통 */
   .popup{ position:fixed; inset:0; background:rgba(0,0,0,0.35);
     display:none; justify-content:center; align-items:center; z-index:1000;}
   .popup-content{ background:#fff; border-radius:18px; padding:28px 20px 20px;
@@ -163,7 +174,7 @@
     <div class="scroll">
       <div class="top">
         <div class="bell">
-          <img src="/assets/icons/bell.png" alt="알림" onclick="location.href='empty.html'">
+          <img src="/assets/icons/store.png" alt="알림" onclick="location.href='empty.html'">
         </div>
 
         <div class="level-card">
@@ -194,6 +205,12 @@
           <button class="confirm-btn" id="confirmBtn">인증하기</button>
         </div>
       </div>
+    </div>
+
+    <!-- ✅ 하단 배너 (탭바 위, 여백 포함) -->
+    <div class="bottom-banner">
+      <!-- 파일명을 실제 배너 파일명으로 바꿔주세요 -->
+      <img src="/assets/icons/Group 200.png" alt="전자책 배너">
     </div>
 
     <!-- 하단 탭바 -->
@@ -228,6 +245,8 @@
   </div>
 
 <script>
+  window.alert = () => {};
+
   const phone = document.querySelector('.phone');
   const box = document.getElementById('uploadBox');
   const input = document.getElementById('fileInput');
@@ -277,7 +296,6 @@
 
   document.querySelectorAll('.emoji-img').forEach(img => {
     img.addEventListener('click', () => {
-      alert(`피드백 감사합니다! (${img.alt})`);
       feedbackPopup.style.display = 'none';
       mainImage.src = "/assets/box/box3.png";
       progressFill.style.width = "30%";

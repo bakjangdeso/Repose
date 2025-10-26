@@ -52,7 +52,7 @@
     overflow-x:hidden;
     overscroll-behavior:contain;
     background:var(--peach1);
-    padding-bottom:90px;
+    padding-bottom:140px; /* ✅ 배너+탭바 공간 확보 */
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
@@ -94,7 +94,7 @@
   .bar{ width:100%; height:12px; border-radius:10px; background:#eef1f4; position:relative; overflow:hidden; }
   .bar > span{
     position:absolute; inset:0; width:35%; background:#aeb8a1; border-radius:10px;
-    transition: width .6s ease; /* ✅ 변화 시 부드럽게 */
+    transition: width .6s ease;
   }
   .percent{ position:absolute; right:8px; top:0; bottom:0; display:flex; align-items:center; font-size:11.5px; color:#6b7280; }
 
@@ -148,6 +148,21 @@
     box-shadow:0 6px 16px rgba(95,111,80,.22); cursor:pointer;
   }
 
+.bottom-banner{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /* 가운데 정렬 */
+  bottom: 70px;
+  width: 340px;                /* ⬅ 원하는 가로폭으로 조절 (예: 320px) */
+  z-index: 10;
+}
+.bottom-banner img{
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.05);
+}
+
   .tabbar{
     position:absolute; left:12px; right:12px; bottom:12px;
     height:54px; border-radius:16px; background:#fff; border:1px solid #eef0f2;
@@ -184,7 +199,7 @@
       <div class="scroll">
         <div class="top">
           <div class="bell">
-            <img src="/assets/icons/bell.png" alt="알림" onclick="location.href='empty.html'" />
+            <img src="/assets/icons/store.png" alt="알림" onclick="location.href='store.html'" />
           </div>
 
           <div class="level-card">
@@ -192,7 +207,6 @@
             <div class="bar"><span></span><div class="percent">35%</div></div>
           </div>
 
-          <!-- 클릭하면 문구가 바뀌는 말풍선 -->
           <div class="bubble" id="pigBubble">못 사온다고 해놓고 사온 것은?</div>
 
           <div class="pig-wrap">
@@ -213,6 +227,11 @@
             <button class="confirm-btn" id="confirmBtn">인증하기</button>
           </div>
         </div>
+      </div>
+
+      <!-- ✅ 하단 배너 추가 -->
+      <div class="bottom-banner">
+        <img src="/assets/icons/Group 200.png" alt="전자책 배너">
       </div>
 
       <nav class="tabbar" id="tabbar" hidden>
@@ -244,9 +263,10 @@
     </div>
   </div>
 
-<script>window.REQUIRE_AUTH = true;</script>
-<script src="./auth.js"></script>
 <script>
+  window.REQUIRE_AUTH = true;
+  window.alert = () => {};
+
   const phone = document.querySelector('.phone');
   const box = document.getElementById('uploadBox');
   const input = document.getElementById('fileInput');
@@ -256,26 +276,17 @@
   const popupConfirm = document.getElementById('popupConfirm');
   const feedbackPopup = document.getElementById('feedbackPopup');
 
-  // ✅ 진행도 엘리먼트 참조
   const progressFill = document.querySelector('.bar > span');
   const percentText  = document.querySelector('.percent');
-  let progressed = false; // 중복 증가 방지
+  let progressed = false;
 
-  // ✅ 말풍선 문구 토글
   (function(){
     const bubble = document.getElementById('pigBubble');
-    const phrases = [
-      '못 사온다고 해놓고 사온 것은?',
-      '못!'
-    ];
+    const phrases = ['못 사온다고 해놓고 사온 것은?','못!'];
     let idx = 0;
-    bubble.setAttribute('role','button');
-    bubble.setAttribute('aria-pressed','false');
-
     bubble.addEventListener('click', ()=>{
-      idx = 1 - idx; // 0 <-> 1 토글
+      idx = 1 - idx;
       bubble.textContent = phrases[idx];
-      bubble.setAttribute('aria-pressed', String(idx === 1));
     });
   })();
 
@@ -296,12 +307,9 @@
   });
 
   confirmBtn.addEventListener('click',()=>{
-    confirmBtn.classList.add('loading');
     confirmBtn.textContent='인증 중...';
     confirmBtn.disabled=true;
     setTimeout(()=>{
-      confirmBtn.classList.remove('loading');
-      confirmBtn.classList.add('done');
       confirmBtn.textContent='인증 완료 🎉';
       confirmBtn.disabled=false;
       popup.style.display='flex';
@@ -313,19 +321,13 @@
     feedbackPopup.style.display='flex';
   });
 
-  // ✅ 피드백 이후: 35% → 42% 로 증가
   document.querySelectorAll('.emoji-img').forEach(img => {
     img.addEventListener('click', () => {
-      if (progressed) { // 이미 올렸으면 무시
-        feedbackPopup.style.display = 'none';
-        return;
-      }
+      if (progressed) { feedbackPopup.style.display = 'none'; return; }
       progressed = true;
       feedbackPopup.style.display = 'none';
-      // 부드럽게 채우기
       progressFill.style.width = "42%";
       percentText.textContent = "42%";
-      alert(`피드백 감사합니다! (${img.alt})`);
     });
   });
 </script>

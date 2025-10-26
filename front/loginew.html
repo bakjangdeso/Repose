@@ -58,7 +58,7 @@
   .input {
     width: 100%;
     height: 46px;
-    padding: 0 42px 0 14px; /* 오른쪽에 아이콘 공간 확보 */
+    padding: 0 42px 0 14px;
     border: 1px solid var(--border);
     border-radius: 12px;
     background: #fff;
@@ -72,7 +72,6 @@
     align-items: center;
   }
 
-  /* 눈 아이콘 버튼 */
   .toggle-pass {
     position: absolute;
     right: 10px;
@@ -89,101 +88,31 @@
     transition: opacity 0.15s ease;
   }
   .toggle-pass:hover { opacity: 0.9; }
-  .toggle-pass svg {
-    width: 20px;
-    height: 20px;
-    color: #6b7280;
-  }
+  .toggle-pass svg { width: 20px; height: 20px; color: #6b7280; }
 
-  .keep {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 4px;
-    margin-bottom: 10px;
-  }
+  .keep { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; margin-top: 4px; margin-bottom: 10px; }
   .keep input[type="checkbox"] {
-    appearance: none;
-    width: 17px;
-    height: 17px;
-    border: 1px solid #cfd5db;
-    border-radius: 4px;
-    background: #fff;
-    position: relative;
+    appearance: none; width: 17px; height: 17px; border: 1px solid #cfd5db; border-radius: 4px; background: #fff; position: relative;
   }
-  .keep input[type="checkbox"]:checked {
-    background: #cfe1bf;
-    border-color: #a7c88f;
-  }
+  .keep input[type="checkbox"]:checked { background: #cfe1bf; border-color: #a7c88f; }
   .keep input[type="checkbox"]:checked::after {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 0px;
-    width: 6px;
-    height: 11px;
-    border: 2px solid #557a4f;
-    border-top: none;
-    border-left: none;
-    transform: rotate(45deg);
+    content: ""; position: absolute; left: 4px; top: 0px; width: 6px; height: 11px;
+    border: 2px solid #557a4f; border-top: none; border-left: none; transform: rotate(45deg);
   }
 
-  .btn {
-    height: 48px;
-    border-radius: 14px;
-    border: 1px solid var(--green-d);
-    background: var(--green);
-    font-weight: 800;
-    font-size: 16px;
-    cursor: pointer;
-  }
+  .btn { height: 48px; border-radius: 14px; border: 1px solid var(--green-d); background: var(--green); font-weight: 800; font-size: 16px; cursor: pointer; }
   .btn:active { transform: translateY(1px); }
 
-  .links {
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    margin: 12px 0 16px;
-  }
-  .links a {
-    color: var(--muted);
-    text-decoration: none;
-  }
+  .links { text-align: center; color: var(--muted); font-size: 13px; margin: 12px 0 16px; }
+  .links a { color: var(--muted); text-decoration: none; }
   .links a:hover { text-decoration: underline; }
   .sep { margin: 0 8px; color: #c3c7ce; }
 
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #9ca3af;
-    font-size: 12px;
-    margin: 8px 0 8px;
-  }
-  .divider::before,
-  .divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: #d6d9dd;
-  }
+  .divider { display: flex; align-items: center; gap: 10px; color: #9ca3af; font-size: 12px; margin: 8px 0 8px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #d6d9dd; }
 
-  .sns {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    margin-top: 4px;
-  }
-  .sns img {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    padding: 5px;
-  }
+  .sns { display: flex; justify-content: center; gap: 18px; margin-top: 4px; }
+  .sns img { width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 1px solid #e5e7eb; padding: 5px; }
 </style>
 </head>
 <body>
@@ -194,7 +123,6 @@
 
         <form id="loginForm">
           <input id="emailInput" class="input" type="email" placeholder="이메일 주소 또는 아이디" required>
-
           <div class="input-wrap">
             <input id="pw" class="input" type="password" placeholder="비밀번호" required>
             <button class="toggle-pass" type="button" id="togglePass" aria-label="비밀번호 표시">
@@ -216,7 +144,6 @@
         </p>
 
         <div class="divider">SNS 계정으로 로그인하기</div>
-
         <div class="sns">
           <img src="./assets/sns/kakao.png" alt="kakao">
           <img src="./assets/sns/google.png" alt="google">
@@ -238,17 +165,37 @@
       toggleBtn.setAttribute("aria-label", show ? "비밀번호 숨기기" : "비밀번호 표시");
     });
 
-    // 로그인 처리
-    document.getElementById('loginForm')?.addEventListener('submit', e=>{
+    // 로그인 처리 (JSON 전송 → 서버가 JSON 응답)
+    document.getElementById('loginForm')?.addEventListener('submit', async (e)=>{
       e.preventDefault();
-      const email = document.getElementById('emailInput')?.value?.trim() || '';
-      if (email) localStorage.setItem('rp_email', email);
-      if (!localStorage.getItem('rp_name')) {
-        const localPart = email.split('@')[0] || '사용자';
-        localStorage.setItem('rp_name', localPart);
+      const email = document.getElementById('emailInput').value.trim();
+      const password = document.getElementById('pw').value;
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type':'application/json' },
+          credentials: 'include', // 쿠키 수신
+          body: JSON.stringify({ email, password })
+        });
+
+        if (!res.ok) {
+          const msg = (await res.json().catch(()=>({error:''}))).error || '로그인에 실패했습니다.';
+          alert(msg);
+          return;
+        }
+
+        // { id, name, email }
+        const user = await res.json();
+        localStorage.setItem('rp_auth', 'true');
+        localStorage.setItem('rp_name',  user.name  || '');
+        localStorage.setItem('rp_email', user.email || '');
+
+        // 홈으로 이동
+        location.href = 'test-boreoutnew.html';
+      } catch (err) {
+        alert('네트워크 오류가 발생했습니다. 다시 시도해 주세요.');
       }
-      localStorage.setItem('rp_auth','true');
-      location.href = 'test-boreoutnew.html';
     });
   </script>
 </body>

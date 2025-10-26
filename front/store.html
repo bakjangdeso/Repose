@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하트 상점</title>
+<style>
+  :root {
+    --bg:#fdf7f5; --card:#ffffff; --border:#e5e7eb; --text:#333;
+    --muted:#888; --accent:#f5c8c8; --radius:20px;
+    --pig-bg:#fff5eb; /* 돼지 뒤 배경 */
+  }
+
+  html,body {
+    margin:0; padding:0;
+    background:var(--bg);
+    font-family:'Pretendard',system-ui,-apple-system,Segoe UI,sans-serif;
+    display:flex; justify-content:center; align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+  }
+
+  .phone {
+    width:360px; height:620px; background:var(--card);
+    border-radius:28px; box-shadow:0 8px 20px rgba(0,0,0,.08);
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+
+  header {
+    display:flex; align-items:center; justify-content:center;
+    position:relative; padding:14px 16px; border-bottom:1px solid #f0f0f0;
+    font-weight:700; color:#444; font-size:15px;
+  }
+  header img.arrow {
+    position:absolute; left:14px; width:18px; height:18px; cursor:pointer;
+  }
+  header .hearts {
+    display:flex; align-items:center; gap:6px; font-size:14px;
+  }
+  header .hearts img { width:16px; height:16px; }
+
+  main {
+    flex:1; overflow-y:auto; padding:20px; text-align:center;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  main::-webkit-scrollbar { display:none; }
+
+  .pig-area {
+    background:var(--pig-bg);
+    border-radius:20px;
+    padding:30px 0;
+    margin-bottom:20px;
+  }
+  .pig { width:130px; height:auto; margin:auto; display:block; }
+
+  .tabs {
+    display:flex; justify-content:center; gap:8px; margin-bottom:20px;
+  }
+  .tab {
+    background:#f3f4f6; border-radius:999px; padding:8px 16px;
+    font-weight:600; font-size:13px; color:#555; cursor:pointer;
+  }
+  .tab.active {
+    background:#e7efde; color:#486a34;
+  }
+
+  .grid {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:10px;
+  }
+  .item {
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    height:80px;
+    display:flex; align-items:center; justify-content:center;
+    color:#555; font-size:13px; position:relative;
+    box-shadow:0 3px 10px rgba(0,0,0,0.03);
+    text-shadow:0 1px 1px rgba(255,255,255,0.8);
+    font-weight:600;
+  }
+  .locked::after {
+    content:"🔒"; position:absolute; bottom:8px; right:8px; font-size:14px; opacity:0.6;
+  }
+
+  /* ✅ 색상별 벽지 */
+  .white { background:#ffffff; }
+  .pink { background:#ffd7e0; }
+  .blue { background:#cfe8ff; }
+  .beige { background:#f8edda; }
+  .gray { background:#dcdcdc; }
+  .green { background:#d5e8d2; }
+  .lavender { background:#e7dcf7; }
+  .orange { background:#ffe1b8; }
+  .yellow { background:#fff7b0; }
+  .apricot { background:#fff5eb; } /* ✅ 살구(돼지 배경색 동일) */
+
+  /* ✅ 패턴형 벽지 */
+  .hearts {
+    background:#fff5f5 url('/assets/patterns/heart.png') center/40px repeat;
+  }
+  .stars {
+    background:#fffef3 url('/assets/patterns/star.png') center/35px repeat;
+  }
+  .lights {
+    background:#f8f9ff url('/assets/patterns/light.png') center/45px repeat;
+  }
+  .clouds {
+    background:#eaf6ff url('/assets/patterns/cloud.png') center/50px repeat;
+  }
+  .stripes {
+    background:repeating-linear-gradient(
+      90deg, #ffffff, #ffffff 12px, #f0f0f0 12px, #f0f0f0 24px);
+  }
+  .drops {
+    background:#e8faff url('/assets/patterns/drop.png') center/40px repeat;
+  }
+
+  footer {
+    border-top:1px solid #f0f0f0; padding:10px; text-align:center;
+    font-size:13px; color:#999;
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <header>
+      <img src="/assets/icons/arrow.png" alt="뒤로가기" class="arrow" onclick="location.href='home.html'">
+      <div class="hearts">
+        <!-- <img src="/assets/icons/heart.png" alt="하트"> -->
+        <span>💕23</span>
+        <span style="font-weight:600;">하트 사러 가기</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="pig-area">
+        <img src="/assets/animal/pig1.png" alt="돼지" class="pig">
+      </div>
+
+      <div class="tabs">
+        <div class="tab active">벽지</div>
+        <div class="tab">옷</div>
+        <div class="tab">악세사리</div>
+      </div>
+
+      <div class="grid">
+        <div class="item white">화이트 벽지</div>
+        <div class="item apricot">살구 벽지</div> <!-- ✅ 돼지 배경색 동일, 잠금 해제 -->
+        <div class="item pink locked">핑크 벽지</div>
+        <div class="item blue locked">블루 벽지</div>
+        <div class="item beige locked">베이지 벽지</div>
+        <div class="item gray locked">그레이 벽지</div>
+        <div class="item green locked">그린 벽지</div>
+        <div class="item lavender locked">라벤더 벽지</div>
+        <div class="item orange locked">오렌지 벽지</div>
+        <div class="item yellow locked">노란 벽지</div>
+        <div class="item hearts locked">하트 벽지</div>
+        <div class="item stars locked">스타 벽지</div>
+        <div class="item lights locked">빛 벽지</div>
+        <div class="item clouds locked">구름 벽지</div>
+        <div class="item stripes locked">줄무늬 벽지</div>
+        <div class="item drops locked">물방울 벽지</div>
+      </div>
+    </main>
+
+    <footer>© Re:pose Shop</footer>
+  </div>
+</body>
+</html>

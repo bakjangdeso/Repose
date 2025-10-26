@@ -7,8 +7,16 @@
 <link rel="stylesheet" href="./ui.css?v=5">
 <style>
   .profile{display:flex;align-items:center;gap:12px}
-  .avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#f3f4f6}
-  .name{font-weight:800}
+  .avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#f3f4f6;font-size:28px}
+
+  .name-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .name{font-weight:800;font-size:20px;line-height:1.1}
+
+  .stage{display:inline-flex;align-items:baseline;gap:4px}
+  .stage-main{ color:#4EAE57; font-weight:900; font-size:12px; }
+
+  .subid{color:#9ca3af;font-size:13px;margin-top:4px;font-style:italic}
+
   .list{padding:12px 0}
   .row{
     display:flex;align-items:center;justify-content:space-between;
@@ -17,6 +25,16 @@
   }
   .row:hover{background:rgba(0,0,0,.015)}
   .logout{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#f6f7f8}
+
+  #userId { color:#9ca3af; font-size:13px; margin-left:-60px; }
+
+  /* ===== 공백을 만들던 가짜 spacer 제거(이 페이지 전용 오버라이드) ===== */
+  .app-card-body.app-scroll::after{
+    content:none !important;
+    display:none !important;
+    height:0 !important;
+    flex:0 0 0 !important;
+  }
 </style>
 </head>
 <body class="app-shell">
@@ -25,9 +43,13 @@
       <div class="profile">
         <div class="avatar">🙂</div>
         <div>
-          <!-- 회원가입 시 입력한 이름이 여기 표시됨 -->
-          <div class="name" id="userName">사용자</div>
-          <div id="userId" style="color:#9ca3af;font-size:13px">@user</div>
+          <div class="name-row">
+            <div class="name" id="userName">사용자</div>
+            <div class="stage">
+              <span class="stage-main" id="stageMain">안정 상태</span>
+            </div>
+          </div>
+          <div class="subid" id="userId">@user</div>
         </div>
       </div>
     </header>
@@ -53,64 +75,54 @@
     </nav>
   </div>
 
-  <script>window.REQUIRE_AUTH=true;</script>
-  <script src="./auth.js"></script>
-  <script>
-  (function () {
-    // ===== 쿠키 읽기 (정규식 없이 안전 버전) =====
-    function getCookie(name){
-      if (!document.cookie) return '';
-      const parts = document.cookie.split('; ');
-      for (const part of parts){
-        const eq = part.indexOf('=');
-        if (eq === -1) continue;
-        const key = part.slice(0, eq);
-        const val = part.slice(eq + 1);
-        if (key === name) return decodeURIComponent(val);
-      }
-      return '';
+<script>
+(function () {
+  // ----- 쿠키 유틸 -----
+  function getCookie(name){
+    if (!document.cookie) return '';
+    const parts = document.cookie.split('; ');
+    for (const part of parts){
+      const i = part.indexOf('=');
+      if (i === -1) continue;
+      const k = part.slice(0,i);
+      const v = decodeURIComponent(part.slice(i+1));
+      if (k === name) return v;
     }
-    const clean = s => (s || '').replace(/\+/g,' ').trim();
+    return '';
+  }
 
-    // 1) localStorage 우선
-    let name  = localStorage.getItem('rp_name');
-    let email = localStorage.getItem('rp_email');
+  // 1) localStorage 우선
+  let name  = (localStorage.getItem('rp_name')  || '').trim();
+  let email = (localStorage.getItem('rp_email') || '').trim();
 
-    // 2) 비어 있으면 서버 쿠키로 보완
-    if (!name || name.trim() === '') {
-      const cookieName = clean(getCookie('user_name'));
-      if (cookieName) {
-        name = cookieName;
-        try { localStorage.setItem('rp_name', cookieName); } catch(_) {}
-      }
-    }
-    if (!email || email.trim() === '') {
-      const cookieEmail = clean(getCookie('user_email'));
-      if (cookieEmail) {
-        email = cookieEmail;
-        try { localStorage.setItem('rp_email', cookieEmail); } catch(_) {}
-      }
-    }
+  // 2) 없으면 쿠키로 보완하고 동기화
+  if (!name) {
+    const cn = getCookie('user_name');
+    if (cn) { name = cn; try{ localStorage.setItem('rp_name', cn); }catch(_){} }
+  }
+  if (!email) {
+    const ce = getCookie('user_email');
+    if (ce) { email = ce; try{ localStorage.setItem('rp_email', ce); }catch(_){} }
+  }
 
-    // 3) 화면 표시
-    const localPart = email ? (email.split('@')[0] || 'user') : 'user';
-    const displayName = (name && name.trim() !== '') ? name : localPart;
-    document.getElementById('userName').textContent = displayName;
-    document.getElementById('userId').textContent   = '@' + localPart;
+  // 3) 표시
+  const localPart   = email ? (email.split('@')[0] || 'user') : 'user';
+  const displayName = name || localPart;
+  document.getElementById('userName').textContent = displayName;
+  document.getElementById('userId').textContent   = '@' + localPart;
 
-    // 4) 로그아웃 처리 (LS & 쿠키 정리)
-    document.getElementById('logoutBtn')?.addEventListener('click', () => {
-      try {
-        localStorage.removeItem('rp_auth');
-        localStorage.removeItem('rp_name');
-        localStorage.removeItem('rp_email');
-      } catch (_) {}
-      document.cookie = 'user_name=; Max-Age=0; path=/';
-      document.cookie = 'user_email=; Max-Age=0; path=/';
-      location.href='login.html';
-    });
-  })();
+  // 4) 로그아웃
+  document.getElementById('logoutBtn')?.addEventListener('click', ()=>{
+    try{
+      localStorage.removeItem('rp_auth');
+      localStorage.removeItem('rp_name');
+      localStorage.removeItem('rp_email');
+    }catch(_){}
+    document.cookie = 'user_name=; Max-Age=0; path=/';
+    document.cookie = 'user_email=; Max-Age=0; path=/';
+    location.href='login.html';
+  });
+})();
 </script>
-
 </body>
 </html>
